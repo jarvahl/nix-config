@@ -9,6 +9,41 @@ more class modules and may route configuration with `provides`.
 An aspect is not the same thing as a class. The aspect identifies a feature;
 the class identifies the configuration scope in which that feature is applied.
 
+## Aspect module layout
+
+Keep an aspect module organized in separate top-level `lib.mkMerge` fragments:
+
+1. The base functional configuration.
+2. Conditional extensions.
+3. External flake input declarations and module imports, in the final fragment.
+
+This keeps functional configuration and module wiring distinct:
+
+```nix
+lib.mkMerge [
+  {
+    den.aspects.example.nixos.services.example.enable = true;
+  }
+  {
+    den.aspects.example.nixos =
+      { host, ... }:
+      lib.mkIf (host.hasAspect den.aspects.feature) {
+        ...
+      };
+  }
+  {
+    flake-file.inputs.example = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:example/example";
+    };
+
+    den.aspects.example.nixos.imports = [
+      inputs.example.nixosModules.default
+    ];
+  }
+]
+```
+
 ## Class module
 
 A class module is configuration for a specific scope. Common classes in this

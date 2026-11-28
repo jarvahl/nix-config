@@ -3,28 +3,6 @@
 A conditional aspect extension is configuration owned by one aspect and enabled
 when another aspect is present in the resolved tree.
 
-Keep external flake input declarations and module imports in a separate,
-final `lib.mkMerge` fragment. This keeps functional configuration and module
-wiring distinct:
-
-```nix
-lib.mkMerge [
-  {
-    den.aspects.example.nixos.services.example.enable = true;
-  }
-  {
-    flake-file.inputs.example = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:example/example";
-    };
-
-    den.aspects.example.nixos.imports = [
-      inputs.example.nixosModules.default
-    ];
-  }
-]
-```
-
 The extension belongs to the class that owns the options:
 
 ```nix
