@@ -5,6 +5,7 @@
   ...
 }:
 let
+  inherit (den.aspects) tailscale;
   port = 3001;
 in
 lib.mkMerge [
@@ -38,7 +39,7 @@ lib.mkMerge [
     den.aspects.bifrost.nixos =
       { host, ... }:
       {
-        services.tailscale.services.browsers = lib.mkIf (host.hasAspect den.aspects.tailscale) {
+        services.tailscale.services.browsers = lib.mkIf (host.hasAspect tailscale) {
           comment = "Browser sessions";
           inherit port;
         };

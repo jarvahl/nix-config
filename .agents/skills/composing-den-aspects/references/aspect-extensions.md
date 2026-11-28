@@ -26,6 +26,18 @@ Use `host.hasAspect` for a `.nixos` extension and `user.hasAspect` for a
 `.hjem` or other user-class extension. These lookups are evaluated against the
 resolved tree, so composed aspects are visible.
 
+When referring to a local aspect repeatedly, bind it from `den.aspects` with
+`inherit`:
+
+```nix
+let
+  inherit (den.aspects) tailscale;
+in
+host.hasAspect tailscale
+```
+
+This is only a local shorthand; it does not change aspect resolution.
+
 Do not implement extension discovery with a global scan over `den.aspects`.
 Do not use `hasAspect` while constructing `includes`, because the include graph
 must be resolved before the tree can be inspected.
