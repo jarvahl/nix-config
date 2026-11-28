@@ -10,28 +10,17 @@ let
 in
 lib.mkMerge [
   {
-    flake-file.inputs.browser-daemon = {
-      inputs.nixpkgs.follows = "nixpkgs";
-      url = "github:pschmitt/browser-daemon";
-    };
-
-    den.aspects.bifrost.nixos = {
-      imports = [
-        inputs.browser-daemon.nixosModules.default
-      ];
-
-      services.browser-daemon = {
-        allowedHosts = [ "browsers.tailbf412b.ts.net" ];
-        audio.enable = false;
-        bind = "127.0.0.1:${toString port}";
-        displayMode = "per-session";
+    den.aspects.bifrost.nixos.services.browser-daemon = {
+      allowedHosts = [ "browsers.tailbf412b.ts.net" ];
+      audio.enable = false;
+      bind = "127.0.0.1:${toString port}";
+      displayMode = "per-session";
+      enable = true;
+      gpu.enable = false;
+      keepSessionsOnRestart = true;
+      video = {
         enable = true;
-        gpu.enable = false;
-        keepSessionsOnRestart = true;
-        video = {
-          enable = true;
-          encoder = "x264";
-        };
+        encoder = "x264";
       };
     };
   }
@@ -44,5 +33,15 @@ lib.mkMerge [
           inherit port;
         };
       };
+  }
+  {
+    flake-file.inputs.browser-daemon = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:pschmitt/browser-daemon";
+    };
+
+    den.aspects.bifrost.nixos.imports = [
+      inputs.browser-daemon.nixosModules.default
+    ];
   }
 ]
