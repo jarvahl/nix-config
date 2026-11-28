@@ -28,6 +28,17 @@ den.aspects.example.hjem = {
 };
 ```
 
+In a Hjem class module, `config` is the Hjem configuration. Use `osConfig`
+to access the enclosing NixOS configuration supplied by Hjem:
+
+```nix
+den.aspects.example.hjem =
+  { osConfig, ... }:
+  {
+    programs.example.package = osConfig.programs.example.package;
+  };
+```
+
 ## Resolved aspect tree
 
 Den first resolves aspect inclusion and composition, then evaluates class
@@ -76,7 +87,7 @@ activation mechanisms.
 ## Conditional configuration
 
 Put conditional configuration in the class that owns the options. Keep the
-base configuration together and use a separate top-level `mkMerge` fragment
+base configuration together and use a separate top-level `lib.mkMerge` fragment
 for a conditional extension:
 
 ```nix

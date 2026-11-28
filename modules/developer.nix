@@ -143,6 +143,10 @@
 
         shellHook = ''
           ${config.pre-commit.shellHook}
+
+          repo_root="$(git rev-parse --show-toplevel 2>/dev/null || pwd)"
+          export AGENTS_DIR="$repo_root/.agents"
+          export PATH="$(find "$AGENTS_DIR" -type d -name scripts -printf '%p:')''${PATH}"
         '';
       };
       devShells.sops = pkgs.mkShell {

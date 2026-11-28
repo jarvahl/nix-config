@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 2 ]]; then
+  printf 'usage: %s <host> <option-path>\n' "$0" >&2
+  exit 2
+fi
+
+host=$1
+option_path=$2
+
+if [[ ! $host =~ ^[A-Za-z0-9_-]+$ || ! $option_path =~ ^[A-Za-z0-9_.-]+$ ]]; then
+  printf 'invalid host or option path\n' >&2
+  exit 2
+fi
+
+nix eval --json ".#nixosConfigurations.${host}.config.${option_path}"

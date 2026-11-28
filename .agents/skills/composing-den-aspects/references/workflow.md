@@ -27,6 +27,14 @@ Do not stage `.direnv`, build outputs, or other generated/cache directories.
 
 ## Checks
 
+Before writing a class module that reads another scope, verify the correct
+special argument (`osConfig`, `user`, or `host`). In particular, use
+`osConfig` for the enclosing NixOS configuration from a Hjem class module;
+`config` is the Hjem configuration.
+
+Keep conditional extensions as separate top-level `lib.mkMerge` fragments when
+they target the same class.
+
 Run formatting checks and a targeted build:
 
 ```bash
@@ -35,3 +43,9 @@ just build <host>
 ```
 
 Do not run a system switch unless the user explicitly requests it.
+
+For a fast option-level check when a full build is expensive:
+
+```bash
+.agents/skills/composing-den-aspects/scripts/check-host-option <host> <option-path>
+```
