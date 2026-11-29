@@ -69,6 +69,21 @@ lib.mkMerge [
               group = "users";
               initialPassword = "nix";
               isNormalUser = true;
+              openssh.authorizedKeys.keys = [
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBl8LEAHXsxro6HLzh2JimF+KqY07RUFv1n0BVM43knt jarvahl@asgard"
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFBmMnmmkTSEsCQNf5C24GEhdO8vziNCMxqagUCD/eXN zero-to-dvalin"
+                "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILl6bF4ab3iPaqyz2/HL4gV4nRIzAuEhfX+tW5DkatH3"
+              ];
+            };
+
+            users.users.nixos = {
+              extraGroups = [
+                "wheel"
+                "networkmanager"
+              ];
+              group = "users";
+              initialPassword = "nix";
+              isNormalUser = true;
             };
           };
       };

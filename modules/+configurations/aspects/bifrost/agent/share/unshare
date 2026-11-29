@@ -1,0 +1,6 @@
+set -euo pipefail
+admin_url="${DESK_SHARE_CADDY_ADMIN_URL:-http://127.0.0.1:2019}"
+[ "$#" -eq 1 ] && [[ "$1" =~ ^[0-9a-f]{12}$ ]] || { printf 'usage: unshare ID\n' >&2; exit 2; }
+curl --silent --request DELETE "$admin_url/id/share-$1" >/dev/null 2>&1 || true
+systemctl --user stop "share@$1.service" 2>/dev/null || true
+systemctl --user reset-failed "share@$1.service" 2>/dev/null || true

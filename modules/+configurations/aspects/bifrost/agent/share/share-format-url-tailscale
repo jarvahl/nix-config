@@ -1,0 +1,5 @@
+set -euo pipefail
+[ "$#" -eq 1 ] || exit 2
+name="$(tailscale status --json | jq -r '.Self.DNSName // empty' | sed 's/\.$//')"
+[ -n "$name" ] || exit 1
+printf 'http://%s/s/%s/\n' "$name" "$1"

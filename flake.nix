@@ -12,11 +12,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    browser-daemon = {
-      url = "github:pschmitt/browser-daemon";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.rbw.inputs.home-manager.follows = "home-manager";
-    };
     den = {
       url = "github:denful/den";
     };
