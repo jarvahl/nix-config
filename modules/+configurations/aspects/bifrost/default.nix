@@ -56,11 +56,6 @@ lib.mkMerge [
 
             networking.networkmanager.enable = true;
 
-            services.tailscale.services.openclaw = {
-              comment = "OpenClaw gateway";
-              port = 18789;
-            };
-
             users.users.agent = {
               extraGroups = [
                 "wheel"
