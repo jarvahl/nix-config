@@ -1,5 +1,12 @@
 # Browser automation
 
+Use this workflow when the task requires a live browser, authenticated state,
+JavaScript-rendered behavior, clicking, typing, screenshots, or human handoff.
+Do not replace an explicit browser request with `web_search` or web fetching.
+
+For simple public research with no interaction or browser state, `web_search` remains
+the cheaper and faster tool.
+
 Choose the smallest backend that satisfies the task:
 
 | Tier | Backend | Use when |
