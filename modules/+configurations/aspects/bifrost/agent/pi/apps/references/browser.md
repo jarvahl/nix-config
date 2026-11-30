@@ -57,17 +57,20 @@ waywire-gateway \
     --user-data-dir=<profile-dir>
 ```
 
-Expose only Waywire temporarily:
+Expose only Waywire temporarily under a random instance path:
 
 ```sh
-tailscale serve --bg --https=<https-port> http://127.0.0.1:<waywire-port>
+hash="$(head -c 32 /dev/urandom | sha256sum | cut -c1-12)"
+path="/apps/browser-$hash"
+tailscale serve --bg --https=<https-port> --set-path="$path" http://127.0.0.1:<waywire-port>
 tailscale serve status
 ```
 
-Keep CDP local. After confirmation, revoke access:
+Give the user the resulting URL with `$path`. Keep CDP local. After confirmation,
+revoke only this instance:
 
 ```sh
-tailscale serve --https=<https-port> off
+tailscale serve --https=<https-port> --set-path="$path" off
 ```
 
 Continue using the same `agent-browser --cdp <cdp-port>` endpoint.
