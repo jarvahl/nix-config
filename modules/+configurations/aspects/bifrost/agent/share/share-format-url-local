@@ -1,3 +1,0 @@
-set -euo pipefail
-[ "$#" -eq 1 ] || exit 2
-printf 'http://127.0.0.1/s/%s/\n' "$1"

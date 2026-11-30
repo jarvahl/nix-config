@@ -1,4 +1,0 @@
-set -euo pipefail
-if [ "$#" -ne 1 ] || [[ ! "$1" =~ ^[0-9a-f]{12}$ ]]; then printf 'usage: undesk ID\n' >&2; exit 2; fi
-systemctl --user stop "desk@$1.service" 2>/dev/null || true
-systemctl --user reset-failed "desk@$1.service" 2>/dev/null || true

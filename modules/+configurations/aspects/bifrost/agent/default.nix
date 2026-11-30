@@ -18,12 +18,28 @@ lib.mkMerge [
               development
               gh
               linger
+              pi
               tmux
             ])
             ++ (with den.batteries; [
               (user-shell "zsh")
             ]);
         };
+      }
+      {
+        den.aspects."${user}@${host}".hjem =
+          { pkgs, self', ... }:
+          {
+            packages = [
+              pkgs.agent-browser
+              pkgs.chromium
+              self'.packages.lightpanda
+              pkgs.obscura
+              pkgs.tailscale
+              self'.packages.pi-processes
+              self'.packages.waywire
+            ];
+          };
       }
       {
         den.aspects."${user}@${host}" = {

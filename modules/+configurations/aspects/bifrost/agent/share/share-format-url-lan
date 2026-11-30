@@ -1,8 +1,0 @@
-set -euo pipefail
-[ "$#" -eq 1 ] || exit 2
-ip -json -4 addr show scope global | jq -r --arg id "$1" '
- .[] | select(.ifname != "tailscale0")
- | select((.ifname | test("^(docker|podman|veth|br-|virbr|lo)")) | not)
- | .addr_info[]? | select(.scope == "global")
- | "http://" + .local + "/s/" + $id + "/"
-'
