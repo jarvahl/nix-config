@@ -47,15 +47,15 @@ creation_rules:
   path_regex: modules/\+configurations/aspects/gaulois/secrets\.sops\.yaml$
 - key_groups:
   - age:
-    - age1dtpml670fkfe63gnrc5qn29aye00h3al2yhrte88m9q58rszsatqjpxskz
-    - - age17dkg84wglz4nq2523fayp528qr82njr2znlwc6fvdhzy8k3pg3gsusgx2q
-  path_regex: modules/\+configurations/aspects/bifrost/secrets\.sops\.yaml$
-- key_groups:
-  - age:
     - age15ny8fkpgznutmkze50rcvceq400r6nq68n2vpdsq3muuq6vcwqmqlspkng
     - - age17dkg84wglz4nq2523fayp528qr82njr2znlwc6fvdhzy8k3pg3gsusgx2q
   path_regex: 
-    modules/\+configurations/aspects/bifrost/agent/secrets\.sops\.yaml$
+    modules/\+configurations/aspects/bifrost/jarvahl/secrets\.sops\.yaml$
+- key_groups:
+  - age:
+    - age1dtpml670fkfe63gnrc5qn29aye00h3al2yhrte88m9q58rszsatqjpxskz
+    - - age17dkg84wglz4nq2523fayp528qr82njr2znlwc6fvdhzy8k3pg3gsusgx2q
+  path_regex: modules/\+configurations/aspects/bifrost/secrets\.sops\.yaml$
 - key_groups:
   - age:
     - age1gfhnnsfzf839uvyr3nf6r3cl85zk4hvewkjpfpncxe8y7dxraeeqyr4y82

@@ -1,6 +1,6 @@
 { lib, ... }:
 {
-  den.aspects."agent@bifrost".hjem =
+  den.aspects."jarvahl@bifrost".hjem =
     { self', ... }:
     {
       files.".pi/agent/AGENTS.md".text = lib.mkAfter ''
@@ -15,7 +15,9 @@
       ];
       programs.pi.coding-agent.skills = [
         "${self'.packages.pi-processes}/pi-processes/skills/pi-processes"
-        ./apps
+        ./browser
+        ./tailscale
+        ./waywire
       ];
     };
 }

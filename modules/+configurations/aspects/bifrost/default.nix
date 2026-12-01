@@ -56,7 +56,7 @@ lib.mkMerge [
 
             networking.networkmanager.enable = true;
 
-            users.users.agent = {
+            users.users.jarvahl = {
               extraGroups = [
                 "wheel"
                 "networkmanager"

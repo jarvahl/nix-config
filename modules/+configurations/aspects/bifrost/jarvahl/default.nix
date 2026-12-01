@@ -5,7 +5,7 @@ in
 lib.mkMerge [
   (
     let
-      user = "agent";
+      user = "jarvahl";
       secretsFile = ./secrets.sops.yaml;
     in
     lib.mkMerge [
