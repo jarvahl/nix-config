@@ -29,7 +29,6 @@ lib.mkMerge [
       {
         hjem.extraModules = [
           inputs.pi.homeModules.default
-          inputs.hypruse.homeModules.default
         ];
       };
 
@@ -86,34 +85,6 @@ lib.mkMerge [
         programs.pi.coding-agent.mcp.mcpServers.firefox = {
           command = "${self'.packages.firefox-agent-mcp}/bin/firefox-agent-mcp";
           env.FIREFOX_AGENT_BRIDGE_BROWSER = "${self'.packages.firefox-agent-bridge}/bin/browser";
-        };
-      };
-  }
-  {
-    flake-file.inputs.hypruse = {
-      url = "github:IlyasKhallouki/hypruse";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    den.aspects.pi.hjem =
-      {
-        config,
-        lib,
-        pkgs,
-        user,
-        ...
-      }:
-      lib.mkIf (user.hasAspect hyperland) {
-        programs.hypruse = {
-          enable = true;
-          package = pkgs.hypruse;
-
-          env = { };
-        };
-
-        programs.pi.coding-agent.mcp.mcpServers.hypruse = {
-          command = lib.getExe config.programs.hypruse.package;
-          env = config.programs.hypruse.env;
         };
       };
   }

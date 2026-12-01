@@ -64,10 +64,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    hypruse = {
-      url = "github:IlyasKhallouki/hypruse";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     import-tree = {
       url = "github:denful/import-tree";
     };
