@@ -22,7 +22,6 @@ lib.mkMerge [
           includes =
             (with den.aspects; [
               # ui
-              foot
               linger
             ])
             ++ (with den.aspects; [
@@ -31,11 +30,7 @@ lib.mkMerge [
               console
               development
               firefox
-              hyperland
-              hypridle
               pi
-              quickshell
-              swaybg
             ])
             ++ (with den.aspects; [
               # accounts

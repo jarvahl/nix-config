@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (den.aspects) firefox hyperland;
+  inherit (den.aspects) firefox;
 in
 lib.mkMerge [
   {
