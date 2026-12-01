@@ -581,6 +581,26 @@
         "type": "github"
       }
     },
+    "nur": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796168450,
+        "narHash": "sha256-fjdJv++Pel8NW/Ltj8DGS4yFcfms4YGK5hwRuUJakVM=",
+        "owner": "jarvahl",
+        "repo": "nur-packages",
+        "rev": "d3ae2299257a1a728430d0065f5164afb2ad54f1",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jarvahl",
+        "repo": "nur-packages",
+        "type": "github"
+      }
+    },
     "nvf": {
       "inputs": {
         "flake-compat": "flake-compat_4",
@@ -648,6 +668,7 @@
         "nix-unit": "nix-unit",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs",
+        "nur": "nur",
         "nvf": "nvf",
         "pi": "pi",
         "sops-file": "sops-file",
