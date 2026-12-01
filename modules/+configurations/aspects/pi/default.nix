@@ -5,7 +5,7 @@
   ...
 }:
 let
-  inherit (den.aspects) firefox herdr hyperland;
+  inherit (den.aspects) firefox hyperland;
 in
 lib.mkMerge [
   {
@@ -88,28 +88,6 @@ lib.mkMerge [
           env.FIREFOX_AGENT_BRIDGE_BROWSER = "${self'.packages.firefox-agent-bridge}/bin/browser";
         };
       };
-  }
-  {
-    den.aspects.pi.hjem =
-      {
-        config,
-        pkgs,
-        user,
-        ...
-      }:
-      lib.mkIf (user.hasAspect herdr) (
-        let
-          herdrSkill =
-            pkgs.runCommand "herdr-skill" { nativeBuildInputs = [ config.programs.herdr.package ]; }
-              ''
-                mkdir -p "$out/herdr"
-                herdr --skill > "$out/herdr/SKILL.md"
-              '';
-        in
-        {
-          programs.pi.coding-agent.skills = [ "${herdrSkill}/herdr" ];
-        }
-      );
   }
   {
     flake-file.inputs.hypruse = {
