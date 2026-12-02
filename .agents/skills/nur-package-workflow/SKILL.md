@@ -1,11 +1,21 @@
 ---
 name: "nur-package-workflow"
-description: "Adds and updates reusable Nix packages in the sibling jarvahl/nur-packages repository, then updates its flake input in nix-config."
+description: "Use when adding or updating reusable Nix packages in the sibling nur-packages repository. Do not use for packages that only belong to nix-config."
 ---
 
 # NUR package workflow
 
-Use this skill for packages that should be reusable outside `nix-config`.
+## When to use
+
+Use this skill when a package should be reusable outside `nix-config` and belongs in the sibling `nur-packages` repository.
+
+## When not to use
+
+Do not use this skill for:
+
+- packages that only belong to `nix-config`;
+- local wrappers or private configuration;
+- changes that do not add or update a NUR package.
 
 ## Repository
 
@@ -15,11 +25,7 @@ Work in the sibling repository:
 ../nur-packages
 ```
 
-From `nix-config`, this resolves to:
-
-```text
-/home/jarvahl/nur-packages
-```
+Resolve this path relative to the current `nix-config` checkout; do not assume a particular home directory.
 
 Check that the directory is a Git repository. If it is missing, ask for confirmation before cloning:
 
