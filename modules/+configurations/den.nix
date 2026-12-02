@@ -10,7 +10,10 @@
     {
       nixos = with config.flakelight.outputs; {
         imports = lib.attrValues nixosModules;
-        nixpkgs.overlays = [ overlays.default ];
+        nixpkgs.overlays = [
+          overlays.default
+          (import "${inputs.nur}/overlay.nix")
+        ];
       };
     }
     {
@@ -50,7 +53,13 @@
     }
   ];
 
-  flake-file.inputs.den.url = "github:denful/den";
+  flake-file.inputs = {
+    den.url = "github:denful/den";
+    nur = {
+      inputs.nixpkgs.follows = "nixpkgs";
+      url = "github:jarvahl/nur-packages";
+    };
+  };
 
   imports = [
     inputs.den.flakeModule
