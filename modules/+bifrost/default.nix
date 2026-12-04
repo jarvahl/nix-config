@@ -83,7 +83,9 @@ lib.mkMerge [
           };
       };
 
-      hosts.x86_64-linux.${host} = { };
+      hosts.x86_64-linux.${host} = {
+        users.jarvahl.classes = [ "hjem" ];
+      };
     };
 
     sops.file = {

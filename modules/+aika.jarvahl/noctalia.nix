@@ -1,8 +1,17 @@
 { inputs, ... }:
 {
   flake-file.inputs.noctalia = {
-    inputs.nixpkgs.follows = "nixpkgs";
-    url = "github:noctalia-dev/noctalia";
+    inputs.nixpkgs.autoFollow = false;
+    url = "github:noctalia-dev/noctalia/cachix";
+  };
+
+  flake-file.nixConfig = {
+    extra-substituters = [
+      "https://noctalia.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
   };
 
   den.aspects."jarvahl@aika".provides.to-hosts.nixos =
@@ -24,18 +33,23 @@
             default = {
               center = [ "clock" ];
               concave_edge_corners = false;
-              margin_edge = 0;
-              margin_ends = "16.67%";
+              margin_edge = 8;
+              margin_ends = "15%";
               position = "top";
               radius = 0;
               radius_bottom_left = 12;
               radius_bottom_right = 12;
-              radius_top_left = 0;
-              radius_top_right = 0;
+              radius_top_left = 12;
+              radius_top_right = 12;
               reserve_space = true;
+              shadow = false;
               thickness = 34;
             };
             order = [ "default" ];
+          };
+
+          wallpaper = {
+            default.path = "${./wallpaper.png}";
           };
         };
 
