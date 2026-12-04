@@ -85,6 +85,10 @@
     nixpkgs = {
       url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
     };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nur = {
       url = "github:jarvahl/nur-packages";
       inputs.nixpkgs.follows = "nixpkgs";
