@@ -21,14 +21,13 @@
         inputs.noctalia.hjemModules.default
       ];
 
-      services.power-profiles-daemon.enable = true;
+      services.upower.enable = true;
     };
 
   den.aspects."jarvahl@aika".hjem =
     {
       config,
       lib,
-      pkgs,
       ...
     }:
     {
@@ -38,10 +37,10 @@
         settings = {
           bar = {
             default = {
-              background_opacity = 0.0;
-              capsule = true;
-              capsule_fill = "#1E1E1E";
-              capsule_opacity = 0.9;
+              background_opacity = 1.0;
+              capsule = false;
+              capsule_fill = "#08090E";
+              capsule_opacity = 1.0;
               capsule_radius = 8;
               center = [
                 "clock"
@@ -75,15 +74,16 @@
             order = [ "default" ];
           };
 
-          hooks = {
-            power_profile_changed = ''case "$NOCTALIA_POWER_PROFILE" in performance) noctalia msg wallpaper-set ${./wallpaper-performance.jpeg};; balanced) noctalia msg wallpaper-set ${./wallpaper.png};; esac'';
-            started = ''case "$(${pkgs.power-profiles-daemon}/bin/powerprofilesctl get)" in performance) noctalia msg wallpaper-set ${./wallpaper-performance.jpeg};; balanced) noctalia msg wallpaper-set ${./wallpaper.png};; esac'';
-          };
-
           wallpaper = {
             default.path = "${./wallpaper.png}";
             transition = [ "fade" ];
             transition_duration = 3000;
+          };
+
+          widget.battery = {
+            label_content = "percent";
+            show_label = true;
+            type = "battery";
           };
         };
 
