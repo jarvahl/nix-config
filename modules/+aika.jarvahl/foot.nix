@@ -3,7 +3,7 @@
   den.aspects."jarvahl@aika".hjem = {
     rum.programs.foot = {
       enable = true;
-      settings.colors = {
+      settings."colors-dark" = {
         background = "1E1E1E";
         foreground = "D4D4D4";
       };
