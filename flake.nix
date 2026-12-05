@@ -3,6 +3,13 @@
 {
   outputs = inputs: import ./outputs.nix inputs;
 
+  nixConfig = {
+    extra-substituters = [ "https://noctalia.cachix.org" ];
+    extra-trusted-public-keys = [
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+    ];
+  };
+
   inputs = {
     actions-nix = {
       url = "github:nialov/actions.nix";
@@ -84,6 +91,9 @@
     };
     nixpkgs = {
       url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    };
+    noctalia = {
+      url = "github:noctalia-dev/noctalia/cachix";
     };
     nur = {
       url = "github:jarvahl/nur-packages";
