@@ -28,17 +28,3 @@ modules/+*/_terranix/
 ```
 
 The directory is imported explicitly into the global Terranix configuration.
-
-## Commits
-
-Use:
-
-```text
-<aspect>: <title>
-```
-
-For example:
-
-```text
-sops: simplify breakglass unlock
-```
