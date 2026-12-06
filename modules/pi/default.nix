@@ -62,7 +62,6 @@ lib.mkMerge [
             "${pi-session}/pi-session/index.ts"
           ];
           skills = with self'.packages; [
-            "${commit-planning}"
             "${import-tree}"
             "${nix-package-init}"
             "${retro}"
