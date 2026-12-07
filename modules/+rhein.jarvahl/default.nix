@@ -25,7 +25,7 @@ lib.mkMerge [
             ]);
           nixos = { lib, ... }: {
             users.users.${user}.openssh.authorizedKeys.keys = [
-              (lib.trim (builtins.readFile ../+aika.jarvahl/id_ed25519.pub))
+              (lib.trim (builtins.readFile ../+hrafn.jarvahl/id_ed25519.pub))
             ];
           };
         };

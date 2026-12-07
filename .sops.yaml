@@ -51,9 +51,9 @@ creation_rules:
   - age:
     - age1gfhnnsfzf839uvyr3nf6r3cl85zk4hvewkjpfpncxe8y7dxraeeqyr4y82
     - - age17dkg84wglz4nq2523fayp528qr82njr2znlwc6fvdhzy8k3pg3gsusgx2q
-  path_regex: modules/\+aika\.jarvahl/secrets\.sops\.yaml$
+  path_regex: modules/\+hrafn\.jarvahl/secrets\.sops\.yaml$
 - key_groups:
   - age:
     - age1wxm2g87tj35cthkl02lx3jzefkkfxkpr4kseyrzpuwhwkpfwm34smhjuuz
     - - age17dkg84wglz4nq2523fayp528qr82njr2znlwc6fvdhzy8k3pg3gsusgx2q
-  path_regex: modules/\+aika/secrets\.sops\.yaml$
+  path_regex: modules/\+hrafn/secrets\.sops\.yaml$
