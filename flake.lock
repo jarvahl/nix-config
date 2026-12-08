@@ -233,26 +233,6 @@
         "type": "github"
       }
     },
-    "flakelight": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794262016,
-        "narHash": "sha256-iVUAhgNADPLVxcI6msbRNai/m7/l0rWLkZKs/whJOWQ=",
-        "owner": "nix-community",
-        "repo": "flakelight",
-        "rev": "e744ecc67e3371b2377a1e86c34972053ae9c67c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-community",
-        "repo": "flakelight",
-        "type": "github"
-      }
-    },
     "git-hooks": {
       "flake": false,
       "locked": {
@@ -689,7 +669,6 @@
         "files": "files",
         "flake-file": "flake-file",
         "flake-parts": "flake-parts",
-        "flakelight": "flakelight",
         "git-hooks-nix": "git-hooks-nix",
         "hjem": "hjem",
         "hjem-hm-modules": "hjem-hm-modules",
@@ -706,7 +685,6 @@
         "pi": "pi",
         "sops-file": "sops-file",
         "sops-nix": "sops-nix",
-        "terranix": "terranix",
         "treefmt-nix": "treefmt-nix"
       }
     },
@@ -795,48 +773,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_3": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "terranix": {
-      "inputs": {
-        "flake-parts": [
-          "flake-parts"
-        ],
-        "import-tree": [
-          "import-tree"
-        ],
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "systems": "systems_3"
-      },
-      "locked": {
-        "lastModified": 1792320669,
-        "narHash": "sha256-ejdemeNa8TK1dcep3oMHmTvfEp+D7D6bnnE2tS59baM=",
-        "owner": "terranix",
-        "repo": "terranix",
-        "rev": "b6c05a45b2435cb3471d6f135ddb0b3c2934cc45",
-        "type": "github"
-      },
-      "original": {
-        "owner": "terranix",
-        "repo": "terranix",
         "type": "github"
       }
     },

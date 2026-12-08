@@ -16,7 +16,6 @@ lib.mkMerge [
             lid-switch
             podman
             ssh
-            tailscale
           ]
         );
 

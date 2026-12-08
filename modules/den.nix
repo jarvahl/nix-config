@@ -1,6 +1,4 @@
 {
-  config,
-  den,
   inputs,
   lib,
   ...
@@ -8,10 +6,8 @@
 {
   den.default = lib.mkMerge [
     {
-      nixos = with config.flakelight.outputs; {
-        imports = lib.attrValues nixosModules;
+      nixos = {
         nixpkgs.overlays = [
-          overlays.default
           (import "${inputs.nur}/overlay.nix")
         ];
       };

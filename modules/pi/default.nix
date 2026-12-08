@@ -1,12 +1,9 @@
 {
-  den,
   inputs,
   lib,
   ...
 }:
-let
-  inherit (den.aspects) firefox;
-in
+
 lib.mkMerge [
   {
     flake-file.inputs.pi = {
@@ -36,7 +33,6 @@ lib.mkMerge [
       {
         lib,
         pkgs,
-        self',
         ...
       }:
       {
@@ -48,7 +44,6 @@ lib.mkMerge [
           pipe ((inputs.import-tree.initFilter (path: lib.hasSuffix ".md" (toString path))).leaves ./rules) [
             (sort lessThan)
             (map readFile)
-            (ruleContents: [ (readFile "${self'.packages.pi-karpathy-guidelines}/AGENTS.md") ] ++ ruleContents)
             (concatStringsSep "\n\n")
           ];
 
@@ -66,12 +61,6 @@ lib.mkMerge [
             "${pi-session}/pi-session/index.ts"
             "${pi-web-access}/pi-web-access/index.ts"
           ];
-          skills = with self'.packages; [
-            "${import-tree}"
-            "${nix-package-init}"
-            "${retro}"
-            "${skill-creator}"
-          ];
           settings = {
             codemode.mode = "only";
             defaultModel = "gpt-5.6-luna";
@@ -79,16 +68,6 @@ lib.mkMerge [
             defaultTools = [ "+codemode" ];
             prompts = [ ];
           };
-        };
-      };
-  }
-  {
-    den.aspects.pi.hjem =
-      { self', user, ... }:
-      lib.mkIf (user.hasAspect firefox) {
-        programs.pi.coding-agent.mcp.mcpServers.firefox = {
-          command = "${self'.packages.firefox-agent-mcp}/bin/firefox-agent-mcp";
-          env.FIREFOX_AGENT_BRIDGE_BROWSER = "${self'.packages.firefox-agent-bridge}/bin/browser";
         };
       };
   }

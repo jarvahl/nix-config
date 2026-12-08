@@ -37,10 +37,6 @@
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
     };
-    flakelight = {
-      url = "github:nix-community/flakelight";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     git-hooks-nix = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -130,14 +126,6 @@
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    terranix = {
-      url = "github:terranix/terranix";
-      inputs = {
-        flake-parts.follows = "flake-parts";
-        import-tree.follows = "import-tree";
-        nixpkgs.follows = "nixpkgs";
-      };
     };
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
