@@ -33,7 +33,12 @@ lib.mkMerge [
       };
 
     den.aspects.pi.hjem =
-      { lib, self', ... }:
+      {
+        lib,
+        pkgs,
+        self',
+        ...
+      }:
       {
         files.".pi/agent/AGENTS.md".text =
           let
@@ -53,13 +58,13 @@ lib.mkMerge [
             PI_SKIP_VERSION_CHECK.value = "1";
             PI_TELEMETRY.value = "0";
           };
-          extensions = with self'.packages; [
+          extensions = with pkgs; [
             "${pi-core-skill-tool}/pi-core-skill-tool/index.ts"
             "${pi-diff-review}/pi-diff-review/index.ts"
-            "${pi-ponytail}/pi-ponytail/index.js"
             "${pi-self-compact}/pi-self-compact/index.ts"
-            "${pi-web-access}/pi-web-access/index.ts"
+            "${pi-ponytail}/pi-ponytail/index.js"
             "${pi-session}/pi-session/index.ts"
+            "${pi-web-access}/pi-web-access/index.ts"
           ];
           skills = with self'.packages; [
             "${import-tree}"
